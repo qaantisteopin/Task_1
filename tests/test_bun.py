@@ -16,8 +16,8 @@ class TestBun:
     def test_bun_init_parametrized(self, name, price):
         """Параметризованные тесты инициализации."""
         bun = Bun(name, price)
-        assert bun.get_name() == name
-        assert bun.get_price() == price
+        assert bun.name == name
+        assert bun.price == price
 
     def test_get_name_bun_valid(self, bun):
         """Проверка метода get_name()."""
