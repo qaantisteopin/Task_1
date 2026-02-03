@@ -78,6 +78,9 @@ class TestBurger:
         mock_ingredient.type = "meat"
         mock_ingredient.name = "beef"
         mock_ingredient.price = 1.50
+        mock_ingredient.get_type.return_value = "meat"
+        mock_ingredient.get_name.return_value = "beef"
+        mock_ingredient.get_price.return_value = 1.50
         burger_full.add_ingredient(mock_ingredient)
         burger_full.move_ingredient(1, 0)  # 1→0
         assert burger_full.ingredients[0].get_name() == "beef"
@@ -110,6 +113,11 @@ class TestBurger:
         mock_ingredient.type = "sauce"
         mock_ingredient.name = "free"
         mock_ingredient.price = 0.0
+        mock_bun.get_name.return_value = "Free" 
+        mock_bun.get_price.return_value = 0.0 
+        mock_ingredient.get_type.return_value = "sauce"
+        mock_ingredient.get_name.return_value = "free"
+        mock_ingredient.get_price.return_value = 0.0
         burger.set_buns(mock_bun)
         burger.add_ingredient(mock_ingredient)
         assert burger.get_price() == 0.0
@@ -145,6 +153,8 @@ Price: 44.64"""
         mock_bun = Mock()
         mock_bun.name = "Solo Bun"
         mock_bun.price = 50.0
+        mock_bun.get_name.return_value = "Solo Bun" 
+        mock_bun.get_price.return_value = 50.0
         burger.set_buns(mock_bun)
         expected = """(==== Solo Bun ====)
 (==== Solo Bun ====)

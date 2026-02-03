@@ -19,10 +19,12 @@ class TestBun:
         assert bun.name == name
         assert bun.price == price
 
-    def test_get_name_bun_valid(self, bun):
+    def test_get_name_bun_valid(self):
         """Проверка метода get_name()."""
+        bun = Bun("Большая булка", 14.88)
         assert bun.get_name() == bun.name
 
-    def test_get_price_valid(self, bun):
+    def test_get_price_valid(self):
         """Проверка метода get_price()."""
+        bun = Bun("Большая булка", 14.88)
         assert pytest.approx(bun.get_price()) == bun.price

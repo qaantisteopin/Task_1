@@ -16,14 +16,17 @@ class TestIngredient:
         assert ingredient.name == name
         assert ingredient.price == price
 
-    def test_get_ingredient_type_ingredient_valid(self, ingredient):
+    def test_get_ingredient_type_ingredient_valid(self):
         """Проверка метода get_type"""
+        ingredient = Ingredient("hot_sauce","The Last Kiss", 14.88)
         assert ingredient.get_type() == ingredient.type
 
-    def test_get_name_ingredient_valid(self, ingredient):
+    def test_get_name_ingredient_valid(self):
         """Проверка метода get_name"""
+        ingredient = Ingredient("hot_sauce","The Last Kiss", 14.88)
         assert ingredient.get_name() == ingredient.name
 
-    def test_get_price_ingredient_valid(self, ingredient):
+    def test_get_price_ingredient_valid(self):
         """Проверка метода get_price"""
+        ingredient = Ingredient("hot_sauce","The Last Kiss", 14.88)
         assert pytest.approx(ingredient.get_price()) == ingredient.price 
