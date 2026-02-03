@@ -3,14 +3,22 @@ from praktikum.bun import Bun
 from praktikum.ingredient import Ingredient
 from praktikum.database import Database
 from praktikum.burger import Burger
+from unittest.mock import Mock, patch
 
 @pytest.fixture(scope="function")
 def bun():
-    return Bun("QA Легенда", 14.88)
+    mock_bun = Mock()
+    mock_bun.name = "QA Легенда"
+    mock_bun.price = 14.88
+    return mock_bun
 
 @pytest.fixture(scope="function")
 def ingredient():
-    return Ingredient("hot_sauce", "kcid", 14.88)
+    mock_ingredient = Mock()
+    mock_ingredient.type = "hot_sauce"
+    mock_ingredient.name = "kcid"
+    mock_ingredient.price = 14.88
+    return mock_ingredient
 
 @pytest.fixture(scope="function")
 def database_init():

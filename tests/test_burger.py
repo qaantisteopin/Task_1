@@ -1,7 +1,6 @@
 import pytest
 from praktikum.burger import Burger
-from praktikum.bun import Bun
-from praktikum.ingredient import Ingredient
+from unittest.mock import Mock
 
 
 class TestBurger:
@@ -27,10 +26,10 @@ class TestBurger:
         burger.set_buns(bun)  
         assert burger.bun == bun
 
-    def test_add_ingredient_empy(self, ingredient):
+    def test_add_ingredient_empy(self, bun, ingredient):
         """Тестирование метода add_ingredient"""
         burger = Burger()
-        burger.set_buns(Bun("Test", 1.0))
+        burger.set_buns(bun)
         burger.add_ingredient(ingredient)
         assert len(burger.ingredients) == 1
         assert burger.ingredients[0] == ingredient
@@ -40,16 +39,15 @@ class TestBurger:
         burger_full.add_ingredient(ingredient)
         assert len(burger_full.ingredients) == 2
 
-    
     def test_remove_ingredient_valid(self, burger_full):
         """Тестирование метода remove_ingredient"""
         burger_full.remove_ingredient(0)
         assert len(burger_full.ingredients) == 0
 
-    def test_remove_ingredient_indexerror(self):
+    def test_remove_ingredient_indexerror(self, bun):
         """Тестирование метода remove_ingredient с пустым списком"""
         burger = Burger()
-        burger.set_buns(Bun("Test", 1.0))
+        burger.set_buns(bun)
         with pytest.raises(IndexError):
             burger.remove_ingredient(0)
 
@@ -66,20 +64,28 @@ class TestBurger:
 
     def test_move_ingredient_forward(self, burger_full):
         """Тестирование метода move_ingredient перемещение вперед"""
-        burger_full.add_ingredient(Ingredient("meat", "beef", 1.50))
+        mock_ingredient = Mock()
+        mock_ingredient.type = "meat"
+        mock_ingredient.name = "beef"
+        mock_ingredient.price = 1.50
+        burger_full.add_ingredient(mock_ingredient)
         burger_full.move_ingredient(0, 1)
         assert burger_full.ingredients[1].get_name() == "kcid"
 
     def test_move_ingredient_backward(self, burger_full):
         """Тестирование метода move_ingredient перемещение назад"""
-        burger_full.add_ingredient(Ingredient("meat", "beef", 1.50))
+        mock_ingredient = Mock()
+        mock_ingredient.type = "meat"
+        mock_ingredient.name = "beef"
+        mock_ingredient.price = 1.50
+        burger_full.add_ingredient(mock_ingredient)
         burger_full.move_ingredient(1, 0)  # 1→0
         assert burger_full.ingredients[0].get_name() == "beef"
 
-    def test_move_empty_list(self):
+    def test_move_empty_list(self, bun):
         """Тестирование метода move_ingredient с пустым списком"""
         burger = Burger()
-        burger.set_buns(Bun("Test", 1.0))
+        burger.set_buns(bun)
         with pytest.raises(IndexError):
             burger.move_ingredient(0, 0)
 
@@ -88,17 +94,24 @@ class TestBurger:
         with pytest.raises(IndexError):
             burger_full.move_ingredient(99, 0)
 
-    def test_get_price_only_bun(self):
+    def test_get_price_only_bun(self, bun):
         """Тестирование метода get_price только за булочку"""
         burger = Burger()
-        burger.set_buns(Bun("Solo", 50.0))
-        assert burger.get_price() == 100.0 
+        burger.set_buns(bun)
+        assert burger.get_price() == 29.76
 
     def test_get_price_zero_price(self):
         """Тестирование метода get_price c 0 ценой"""
         burger = Burger()
-        burger.set_buns(Bun("Free", 0.0))
-        burger.add_ingredient(Ingredient("sauce", "free", 0.0))
+        mock_bun = Mock()
+        mock_bun.name = "Free"
+        mock_bun.price = 0.0
+        mock_ingredient = Mock()
+        mock_ingredient.type = "sauce"
+        mock_ingredient.name = "free"
+        mock_ingredient.price = 0.0
+        burger.set_buns(mock_bun)
+        burger.add_ingredient(mock_ingredient)
         assert burger.get_price() == 0.0
 
     def test_get_price_full(self, burger_full):
@@ -108,7 +121,11 @@ class TestBurger:
     def test_get_price_no_bun(self):
         """Тестирование метода get_price с бургером без булочек"""
         burger = Burger()
-        burger.add_ingredient(Ingredient("sauce", "s", 10.0))
+        mock_ingredient = Mock()
+        mock_ingredient.type = "sauce"
+        mock_ingredient.name = "s"
+        mock_ingredient.price = 10.0
+        burger.add_ingredient(mock_ingredient)
         with pytest.raises(AttributeError):
             burger.get_price()
 
@@ -125,7 +142,10 @@ Price: 44.64"""
     def test_get_receipt_no_ingredients(self):
         """Тестирование метода get_receipt без ингредиентов"""
         burger = Burger()
-        burger.set_buns(Bun("Solo Bun", 50.0))
+        mock_bun = Mock()
+        mock_bun.name = "Solo Bun"
+        mock_bun.price = 50.0
+        burger.set_buns(mock_bun)
         expected = """(==== Solo Bun ====)
 (==== Solo Bun ====)
 
@@ -135,6 +155,10 @@ Price: 100.0"""
     def test_get_receipt_no_bun(self):
         """Тестирование метода get_receipt без булочек"""
         burger = Burger()
-        burger.add_ingredient(Ingredient("sauce", "s", 10.0))
+        mock_ingredient = Mock()
+        mock_ingredient.type = "sauce"
+        mock_ingredient.name = "s"
+        mock_ingredient.price = 10.0
+        burger.add_ingredient(mock_ingredient)
         with pytest.raises(AttributeError):
             burger.get_receipt()
